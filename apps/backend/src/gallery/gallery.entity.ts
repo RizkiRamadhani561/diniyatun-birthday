@@ -1,26 +1,20 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, Column, PrimaryColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
 @Entity('gallery')
 export class Gallery {
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryColumn()
   id: string;
 
-  @Column()
+  @Column({ length: 255 })
   filename: string;
 
-  @Column()
+  @Column({ length: 500 })
   url: string;
 
-  @Column({ nullable: true })
+  @Column({ length: 255, nullable: true })
   alt?: string;
 
-  @Column({ nullable: true })
-  caption?: string;
-
-  @Column({ type: 'date', nullable: true })
-  memory_date?: Date;
-
-  @Column({ default: 0 })
+  @Column({ type: 'int', default: 0 })
   sort_order: number;
 
   @CreateDateColumn()

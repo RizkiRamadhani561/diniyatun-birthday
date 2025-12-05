@@ -1,42 +1,45 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { promises as fs } from 'fs';
 import * as path from 'path';
-
-export interface GalleryItem {
-  id: string;
-  filename: string;
-  url: string;
-  caption?: string;
-  memory_date?: string;
-}
+import { Gallery } from './gallery.entity';
 
 @Injectable()
 export class GalleryService {
-  private gallery: GalleryItem[] = [];
+  constructor(
+    @InjectRepository(Gallery)
+    private galleryRepository: Repository<Gallery>,
+  ) {}
 
-  async getAll(): Promise<GalleryItem[]> {
-    return this.gallery;
+  async getAll(): Promise<Gallery[]> {
+    return this.galleryRepository.find({
+      order: { sort_order: 'ASC', created_at: 'DESC' },
+    });
   }
 
-  async add(file: Express.Multer.File, caption?: string, memoryDate?: string): Promise<GalleryItem> {
+  async add(file: Express.Multer.File, alt?: string): Promise<Gallery> {
     const id = Date.now().toString();
-    const item: GalleryItem = {
+    const item = this.galleryRepository.create({
       id,
       filename: file.filename,
       url: `/uploads/gallery/${file.filename}`,
-      caption,
-      memory_date: memoryDate,
-    };
-    this.gallery.push(item);
-    return item;
+      alt,
+    });
+    return this.galleryRepository.save(item);
   }
 
   async delete(id: string): Promise<void> {
-    const index = this.gallery.findIndex(item => item.id === id);
-    if (index > -1) {
-      const item = this.gallery[index];
-      await fs.unlink(path.join('./uploads/gallery', item.filename));
-      this.gallery.splice(index, 1);
+    const item = await this.galleryRepository.findOne({ where: { id } });
+    if (item) {
+      // Delete file from filesystem
+      try {
+        await fs.unlink(path.join('./uploads/gallery', item.filename));
+      } catch (error) {
+        // File might not exist, continue with database deletion
+      }
+      // Delete from database
+      await this.galleryRepository.delete(id);
     }
   }
 }

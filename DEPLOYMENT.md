@@ -4,6 +4,49 @@
 - GitHub account
 - Netlify account (free tier available)
 - Node.js and pnpm installed locally
+- MySQL database (local or cloud)
+- PHPMyAdmin or MySQL Workbench (for database setup)
+
+---
+
+## 🗄️ Database Setup
+
+### Option A: Local MySQL (XAMPP/WAMP)
+1. Install XAMPP or WAMP
+2. Start MySQL service
+3. Open PHPMyAdmin at http://localhost/phpmyadmin
+4. Run the database setup script:
+```bash
+# Install dependencies
+npm install mysql2 dotenv
+
+# Run database setup
+node setup-database.js
+```
+
+### Option B: Cloud Database (Recommended for Production)
+1. **PlanetScale** (free):
+   - Go to https://planetscale.com/
+   - Create a new database
+   - Get connection details
+   - Update your `.env` file
+
+2. **Railway** (includes database):
+   - Go to https://railway.app/
+   - Create project with MySQL database
+   - Get DATABASE_URL from Railway dashboard
+
+3. **AWS RDS** or **Google Cloud SQL** (paid options)
+
+### Environment Variables
+Update `apps/backend/.env`:
+```env
+DB_HOST=your-database-host
+DB_PORT=3306
+DB_USERNAME=your-username
+DB_PASSWORD=your-password
+DB_DATABASE=diniyatun_birthday
+```
 
 ---
 

@@ -1,36 +1,33 @@
-import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, Column, PrimaryColumn, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 
 @Entity('songs')
 export class Song {
-  @PrimaryGeneratedColumn('uuid')
+  @PrimaryColumn()
   id: string;
 
-  @Column()
+  @Column({ length: 255 })
   title: string;
 
-  @Column()
+  @Column({ length: 255 })
   artist: string;
 
-  @Column({ nullable: true })
+  @Column({ length: 255, nullable: true })
   album?: string;
 
-  @Column({ nullable: true })
+  @Column({ length: 500, nullable: true })
   cover_url?: string;
 
-  @Column({ nullable: true })
-  audio_url?: string;
+  @Column({ length: 255, nullable: true })
+  spotify_track_id?: string;
 
-  @Column({ nullable: true })
+  @Column({ length: 500, nullable: true })
   spotify_url?: string;
 
-  @Column({ default: 0 })
+  @Column({ type: 'int', default: 0 })
   duration: number; // in seconds
 
-  @Column({ default: 0 })
+  @Column({ type: 'int', default: 0 })
   sort_order: number;
-
-  @Column({ default: true })
-  is_active: boolean;
 
   @CreateDateColumn()
   created_at: Date;

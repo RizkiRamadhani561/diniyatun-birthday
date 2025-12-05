@@ -15,6 +15,19 @@ CREATE TABLE gallery (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+-- Memories table for storing photo memories with captions
+CREATE TABLE memories (
+    id VARCHAR(36) PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    image_url VARCHAR(500) NOT NULL,
+    date_taken DATE,
+    location VARCHAR(255),
+    sort_order INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
 -- Letters table for storing love letters/messages
 CREATE TABLE letters (
     id VARCHAR(36) PRIMARY KEY,
@@ -23,6 +36,21 @@ CREATE TABLE letters (
     category VARCHAR(100),
     sort_order INT DEFAULT 0,
     is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Songs table for storing music information
+CREATE TABLE songs (
+    id VARCHAR(36) PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    artist VARCHAR(255) NOT NULL,
+    album VARCHAR(255),
+    cover_url VARCHAR(500),
+    spotify_track_id VARCHAR(255),
+    spotify_url VARCHAR(500),
+    duration INT NOT NULL DEFAULT 0,
+    sort_order INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
