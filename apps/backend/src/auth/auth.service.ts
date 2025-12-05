@@ -1,6 +1,5 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -9,10 +8,10 @@ export class AuthService {
   async validateUser(username: string, password: string): Promise<any> {
     const adminUser = process.env.ADMIN_USER || 'admin';
     const adminPass = process.env.ADMIN_PASS || 'password';
-    const hashedPass = await bcrypt.hash(adminPass, 10);
-    // In real app, check from DB
-    if (username === adminUser && await bcrypt.compare(password, hashedPass)) {
-      return { username };
+
+    // Simple string comparison for demo (in production, use proper password hashing)
+    if (username === adminUser && password === adminPass) {
+      return { username, userId: 1 };
     }
     return null;
   }
