@@ -17,9 +17,9 @@ export class GalleryController {
   @UseInterceptors(FileInterceptor('file'))
   async upload(
     @UploadedFile() file: Express.Multer.File,
-    @Body() body: { caption?: string; memoryDate?: string }
+    @Body() body: { alt?: string }
   ) {
-    return this.galleryService.add(file, body.caption, body.memoryDate);
+    return this.galleryService.add(file, body.alt);
   }
 
   @UseGuards(JwtAuthGuard)
