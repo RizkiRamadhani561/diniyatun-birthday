@@ -6,6 +6,7 @@ import { GalleryModule } from './gallery/gallery.module';
 import { LettersModule } from './letters/letters.module';
 import { SongsModule } from './songs/songs.module';
 import { MemoriesModule } from './memories/memories.module';
+import { SpotifyModule } from './spotify/spotify.module';
 
 @Module({
   imports: [
@@ -13,7 +14,8 @@ import { MemoriesModule } from './memories/memories.module';
     GalleryModule,
     MemoriesModule,
     LettersModule,
-    SongsModule
+    SongsModule,
+    SpotifyModule
   ],
   controllers: [AppController],
   providers: [AppService],
