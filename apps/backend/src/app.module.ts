@@ -16,11 +16,11 @@ import { SpotifyModule } from './spotify/spotify.module';
       isGlobal: true,
     }),
     TypeOrmModule.forRoot({
-      type: 'mysql',
-      host: process.env.DB_HOST || 'localhost',
-      port: parseInt(process.env.DB_PORT || '3306'),
-      username: process.env.DB_USERNAME || 'root',
-      password: process.env.DB_PASSWORD || '',
+      type: process.env.DB_TYPE === 'sqlite' ? 'sqlite' : 'mysql',
+      host: process.env.DB_TYPE === 'sqlite' ? undefined : (process.env.DB_HOST || 'localhost'),
+      port: process.env.DB_TYPE === 'sqlite' ? undefined : parseInt(process.env.DB_PORT || '3306'),
+      username: process.env.DB_TYPE === 'sqlite' ? undefined : (process.env.DB_USERNAME || 'root'),
+      password: process.env.DB_TYPE === 'sqlite' ? undefined : (process.env.DB_PASSWORD || ''),
       database: process.env.DB_DATABASE || 'diniyatun_birthday',
       entities: [],
       synchronize: true, // Auto-create tables (for development)

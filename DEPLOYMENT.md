@@ -11,14 +11,31 @@
 
 ## 🗄️ Database Setup
 
-### Option A: Local MySQL (XAMPP/WAMP)
+### **Option A: SQLite (Recommended - No Setup Required!)**
+SQLite is built-in and requires no additional setup:
+
+```bash
+# Install SQLite dependencies
+pnpm add sqlite3
+
+# Run SQLite database setup
+node setup-sqlite.js
+```
+
+**✅ Advantages:**
+- No MySQL/XAMPP installation needed
+- Single file database (database.sqlite)
+- Works immediately
+- Perfect for development and small deployments
+
+### Option B: Local MySQL (XAMPP/WAMP)
 1. Install XAMPP or WAMP
 2. Start MySQL service
 3. Open PHPMyAdmin at http://localhost/phpmyadmin
 4. Run the database setup script:
 ```bash
-# Install dependencies
-npm install mysql2 dotenv
+# Install dependencies (use pnpm since project uses pnpm)
+pnpm add mysql2 dotenv
 
 # Run database setup
 node setup-database.js
