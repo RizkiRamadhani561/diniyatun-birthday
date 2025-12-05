@@ -11,16 +11,30 @@
 
 ## 🗄️ Database Setup
 
-### **Option A: SQLite (Recommended - No Setup Required!)**
-SQLite is built-in and requires no additional setup:
+### **Option A: Railway Database (Recommended - Easiest!)**
+Railway provides free MySQL database with automatic setup:
 
-```bash
-# Install SQLite dependencies
-pnpm add sqlite3
-
-# Run SQLite database setup
-node setup-sqlite.js
+1. **Go to Railway**: https://railway.app/
+2. **Create account** and new project
+3. **Add MySQL database** to your project
+4. **Get connection details** from Railway dashboard
+5. **Update your `.env` file**:
+```env
+DB_TYPE=mysql
+DB_HOST=your-railway-host
+DB_PORT=3306
+DB_USERNAME=your-railway-username
+DB_PASSWORD=your-railway-password
+DB_DATABASE=railway
 ```
+
+### **Option B: PlanetScale (Free MySQL)**
+PlanetScale provides free MySQL hosting:
+
+1. **Go to PlanetScale**: https://planetscale.com/
+2. **Create free database**
+3. **Get connection string**
+4. **Update `.env`** with PlanetScale credentials
 
 **✅ Advantages:**
 - No MySQL/XAMPP installation needed
