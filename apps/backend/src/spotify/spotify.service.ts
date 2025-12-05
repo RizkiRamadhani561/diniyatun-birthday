@@ -16,12 +16,16 @@ export class SpotifyService {
   async getAccessToken(): Promise<string> {
     // Check if we have a valid token
     if (this.accessToken && this.tokenExpiry && this.tokenExpiry > new Date()) {
-      return this.accessToken;
+      return this.accessToken as string;
     }
 
     // Get new token
     const clientId = this.configService.get<string>('SPOTIFY_CLIENT_ID');
     const clientSecret = this.configService.get<string>('SPOTIFY_CLIENT_SECRET');
+
+    if (!clientId || !clientSecret) {
+      throw new Error('Spotify client credentials not configured');
+    }
 
     const authString = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
 
@@ -39,9 +43,13 @@ export class SpotifyService {
       // Token expires in 3600 seconds (1 hour), but we'll refresh after 50 minutes
       this.tokenExpiry = new Date(Date.now() + (50 * 60 * 1000));
 
+      if (!this.accessToken) {
+        throw new Error('Failed to obtain access token from Spotify');
+      }
+
       return this.accessToken;
-    } catch (error) {
-      throw new Error('Failed to get Spotify access token');
+    } catch (error: any) {
+      throw new Error(`Failed to get Spotify access token: ${error.message}`);
     }
   }
 
