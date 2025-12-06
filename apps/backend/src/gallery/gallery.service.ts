@@ -1,45 +1,40 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { promises as fs } from 'fs';
 import * as path from 'path';
-import { Gallery } from './gallery.entity';
+
+export interface GalleryItem {
+  id: string;
+  filename: string;
+  url: string;
+  alt?: string;
+}
 
 @Injectable()
 export class GalleryService {
-  constructor(
-    @InjectRepository(Gallery)
-    private galleryRepository: Repository<Gallery>,
-  ) {}
+  private gallery: GalleryItem[] = [];
 
-  async getAll(): Promise<Gallery[]> {
-    return this.galleryRepository.find({
-      order: { sort_order: 'ASC', created_at: 'DESC' },
-    });
+  async getAll(): Promise<GalleryItem[]> {
+    return this.gallery;
   }
 
-  async add(file: Express.Multer.File, alt?: string): Promise<Gallery> {
+  async add(file: Express.Multer.File, alt?: string): Promise<GalleryItem> {
     const id = Date.now().toString();
-    const item = this.galleryRepository.create({
+    const item: GalleryItem = {
       id,
       filename: file.filename,
       url: `/uploads/gallery/${file.filename}`,
       alt,
-    });
-    return this.galleryRepository.save(item);
+    };
+    this.gallery.push(item);
+    return item;
   }
 
   async delete(id: string): Promise<void> {
-    const item = await this.galleryRepository.findOne({ where: { id } });
-    if (item) {
-      // Delete file from filesystem
-      try {
-        await fs.unlink(path.join('./uploads/gallery', item.filename));
-      } catch (error) {
-        // File might not exist, continue with database deletion
-      }
-      // Delete from database
-      await this.galleryRepository.delete(id);
+    const index = this.gallery.findIndex(item => item.id === id);
+    if (index > -1) {
+      const item = this.gallery[index];
+      await fs.unlink(path.join('./uploads/gallery', item.filename));
+      this.gallery.splice(index, 1);
     }
   }
 }

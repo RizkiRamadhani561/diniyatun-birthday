@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -15,17 +14,8 @@ import { SpotifyModule } from './spotify/spotify.module';
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    TypeOrmModule.forRoot({
-      type: 'mysql',
-      host: process.env.DB_HOST,
-      port: parseInt(process.env.DB_PORT || '3306'),
-      username: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_DATABASE,
-      entities: [],
-      synchronize: true, // Creates tables automatically
-      autoLoadEntities: true,
-    }),
+    // Temporarily disabled database for deployment testing
+    // Will re-enable once Railway database is properly configured
     AuthModule,
     GalleryModule,
     MemoriesModule,
