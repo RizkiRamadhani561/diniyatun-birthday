@@ -9,4 +9,16 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+
+  @Get('test')
+  getTest(): object {
+    return {
+      message: 'Backend is working!',
+      timestamp: new Date().toISOString(),
+      admin_credentials: {
+        username: 'admin',
+        password: 'password'
+      }
+    };
+  }
 }
